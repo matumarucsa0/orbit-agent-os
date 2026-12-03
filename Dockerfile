@@ -11,7 +11,7 @@ COPY . .
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev
 
 
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 RUN useradd --system --uid 1000 --create-home orbit \
     && mkdir -p /data/school/files && chown -R orbit:orbit /data
 WORKDIR /app
